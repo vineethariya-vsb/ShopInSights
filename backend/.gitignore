@@ -1,0 +1,6 @@
+node_modules/
+.env
+uploads/original/*
+uploads/cleaned/*
+!uploads/original/.gitkeep
+!uploads/cleaned/.gitkeep

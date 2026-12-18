@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopInsights - Data Cleaning Services</title>
+<meta name="theme-color" content="#0b0614">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+    <div class="toast-icon">✓</div>
+    <div class="toast-content">
+        <h4 id="toastTitle">Success</h4>
+        <p id="toastMessage">Operation completed</p>
+    </div>
+</div>
+
+<!-- ============ LOGIN: 3D SCROLL STORY ============ -->
+<div class="login-section" id="loginSection">
+    <div class="story" id="story">
+        <div class="stage" id="stage">
+            <video class="bg-video" id="loginVideo" poster="assets/hero-poster.jpg"
+                   muted playsinline preload="auto" tabindex="-1" aria-hidden="true">
+                <source src="assets/hero-motion.webm" type="video/webm">
+                <source src="assets/hero-motion.mp4" type="video/mp4">
+            </video>
+            <div class="bg-shade"></div>
+            <div class="story-progress"></div>
+
+            <div class="stage-nav">
+                <div class="brand-logo">
+                    <div class="logo-icon">📊</div>
+                    <h1>Shop<span>Insights</span></h1>
+                </div>
+                <button class="nav-signin" id="navSignin" type="button">Sign in →</button>
+            </div>
+
+            <div class="stage-3d">
+                <div class="hero-copy">
+                    <span class="kicker">Data cleaning &amp; analysis</span>
+                    <h2>Messy data in.<br><span class="grad-text">Clear insights out.</span></h2>
+                    <p>We professionally clean, organize and optimize your company's data files. Upload your messy files, share your requirements, and let our analyst handle the rest.</p>
+                    <button class="cta" id="heroCta" type="button">Get started <span aria-hidden="true">↓</span></button>
+                </div>
+
+                <div class="login-panel" id="loginPanel">
+                    <div class="panel-head"><div class="logo-icon">📊</div><strong>ShopInsights</strong></div>
+
+                    <div class="portal-toggle">
+                        <button type="button" class="active" data-portal="company">🏢 Company Portal</button>
+                        <button type="button" data-portal="admin">🔐 Admin Portal</button>
+                    </div>
+
+                    <!-- Company sign in -->
+                    <div class="login-form active" id="companyForm">
+                        <h3>Welcome back</h3>
+                        <p class="subtitle">Sign in to manage your data cleaning projects</p>
+                        <form id="companyLoginForm" data-role="company">
+                            <div class="form-group">
+                                <label for="companyEmail">Company Email</label>
+                                <div class="input-wrapper"><span class="input-icon">📧</span>
+                                    <input type="email" id="companyEmail" placeholder="company@example.com" autocomplete="username" required></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="companyPassword">Password</label>
+                                <div class="input-wrapper"><span class="input-icon">🔒</span>
+                                    <input type="password" id="companyPassword" placeholder="Enter your password" autocomplete="current-password" required></div>
+                            </div>
+                            <div class="form-options"><label><input type="checkbox" id="companyRemember"> Remember me</label></div>
+                            <button type="submit" class="btn-login">Sign In as Company</button>
+                            <div class="form-error" id="companyError"></div>
+                        </form>
+                        <p class="register-note">New here? <button type="button" class="link-btn" id="showRegister">Create a company account</button></p>
+                    </div>
+
+                    <!-- Company registration -->
+                    <div class="login-form" id="registerForm">
+                        <h3>Create account</h3>
+                        <p class="subtitle">Register to start uploading files for cleaning</p>
+                        <form id="companyRegisterForm">
+                            <div class="form-group"><label for="regCompany">Company Name</label>
+                                <div class="input-wrapper"><span class="input-icon">🏢</span><input type="text" id="regCompany" required></div></div>
+                            <div class="form-group"><label for="regContact">Contact Person</label>
+                                <div class="input-wrapper"><span class="input-icon">👤</span><input type="text" id="regContact" required></div></div>
+                            <div class="form-group"><label for="regEmail">Email</label>
+                                <div class="input-wrapper"><span class="input-icon">📧</span><input type="email" id="regEmail" autocomplete="username" required></div></div>
+                            <div class="form-group"><label for="regPassword">Password (min 8 characters)</label>
+                                <div class="input-wrapper"><span class="input-icon">🔒</span><input type="password" id="regPassword" minlength="8" autocomplete="new-password" required></div></div>
+                            <button type="submit" class="btn-login">Create Account</button>
+                            <div class="form-error" id="registerError"></div>
+                        </form>
+                        <p class="register-note">Already registered? <button type="button" class="link-btn" id="showLogin">Back to sign in</button></p>
+                    </div>
+
+                    <!-- Admin sign in -->
+                    <div class="login-form" id="adminForm">
+                        <span class="admin-badge">🔐 ADMIN ACCESS</span>
+                        <h3>Administrator login</h3>
+                        <p class="subtitle">Restricted area — authorized personnel only</p>
+                        <form id="adminLoginForm" data-role="admin">
+                            <div class="form-group"><label for="adminUsername">Admin Email</label>
+                                <div class="input-wrapper"><span class="input-icon">👤</span>
+                                    <input type="email" id="adminUsername" placeholder="admin@shopinsights.com" autocomplete="username" required></div></div>
+                            <div class="form-group"><label for="adminPassword">Password</label>
+                                <div class="input-wrapper"><span class="input-icon">🔒</span>
+                                    <input type="password" id="adminPassword" placeholder="Enter admin password" autocomplete="current-password" required></div></div>
+                            <div class="form-options"><label><input type="checkbox" id="adminRemember"> Remember this device</label></div>
+                            <button type="submit" class="btn-login">Sign In as Admin</button>
+                            <div class="form-error" id="adminError"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="login-founder-card" data-tilt>
+                <div class="login-founder-photo">
+                    <img src="assets/vineeth.jpg" alt="Vineeth Ariya J" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Vineeth+Ariya+J&background=7c3aed&color=fff&size=90';">
+                </div>
+                <div class="login-founder-info">
+                    <span class="role-badge">Founder</span>
+                    <h3>Vineeth Ariya J</h3>
+                    <div class="title">📊 Data Analyst</div>
+                    <div class="login-contact-links">
+                        <a href="tel:9489459821">📞 +91 94894 59821</a>
+                        <a href="mailto:vineethariya09@gmail.com">✉️ vineethariya09@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scroll-hint"><div class="mouse"></div><span>Scroll</span></div>
+        </div>
+    </div>
+</div>
+
+<!-- ============ DASHBOARD ============ -->
+<div class="dashboard" id="dashboard">
+    <aside class="sidebar">
+        <div class="side-brand"><div class="logo-icon">📊</div><h2>Shop<span>Insights</span></h2></div>
+        <div class="menu-label">Menu</div>
+        <ul class="sidebar-menu" id="sidebarMenu"></ul>
+        <div class="side-foot"><strong>Need a hand?</strong>Ask the 🤖 assistant anything about cleaning or analysing data.</div>
+    </aside>
+
+    <div class="dash-main">
+        <header class="topbar">
+            <div class="crumbs"><span id="topPortal">Portal</span><strong id="topTitle">Overview</strong></div>
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar"></div>
+                <div class="details"><h4 id="userName"></h4><p id="userRole"></p></div>
+                <button class="btn-logout" id="logoutBtn" type="button">Logout</button>
+            </div>
+        </header>
+
+        <div class="dash-body">
+            <section class="dash-hero" id="dashHero">
+                <video class="hero-video" id="dashVideo" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+                <div class="hero-content">
+                    <span class="hero-kicker" id="heroKicker"></span>
+                    <h1 id="heroTitle"></h1>
+                    <p id="heroText"></p>
+                    <div class="hero-chips" id="heroChips"></div>
+                </div>
+            </section>
+            <main class="main-content" id="mainContent"></main>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay"><div class="modal" id="modalContent"></div></div>
+
+<!-- ============ AI CHATBOT ============ -->
+<button class="chat-fab" id="chatFab" type="button" aria-label="Open data assistant">🤖</button>
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="Data analysis assistant">
+    <div class="chat-header">
+        <div class="bot-avatar">🤖</div>
+        <div><h4>Insight Assistant</h4><small>Data analysis help, 24/7</small></div>
+        <button class="chat-close" id="chatClose" type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-suggestions" id="chatSuggestions">
+        <button type="button">Remove duplicates</button>
+        <button type="button">Handle missing values</button>
+        <button type="button">Fix date formats</button>
+        <button type="button">Excel VLOOKUP help</button>
+    </div>
+    <form class="chat-input" id="chatForm">
+        <input type="text" id="chatInput" placeholder="Ask about data analysis…" maxlength="1000" autocomplete="off">
+        <button type="submit" id="chatSend" aria-label="Send">➤</button>
+    </form>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/motion.js"></script>
+<script src="js/chatbot.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/company.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
