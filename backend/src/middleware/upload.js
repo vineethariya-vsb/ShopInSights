@@ -1,12 +1,24 @@
+
 const path = require('path');
+const fs = require('fs');
 const crypto = require('crypto');
 const multer = require('multer');
 
 const ALLOWED = ['.csv', '.xlsx', '.xls', '.txt', '.json', '.xml', '.tsv', '.zip'];
 const maxBytes = () => Number(process.env.MAX_FILE_MB || 50) * 1024 * 1024;
 
+const dirs = {
+  original: path.join(__dirname, '..', '..', 'uploads', 'original'),
+  cleaned: path.join(__dirname, '..', '..', 'uploads', 'cleaned'),
+};
+
+// Automatically create upload folders
+fs.mkdirSync(dirs.original, { recursive: true });
+fs.mkdirSync(dirs.cleaned, { recursive: true });
+
 function makeUploader(subdir) {
-  const dest = path.join(__dirname, '..', '..', 'uploads', subdir);
+  const dest = dirs[subdir];
+
   return multer({
     storage: multer.diskStorage({
       destination: (_req, _file, cb) => cb(null, dest),
@@ -25,8 +37,5 @@ function makeUploader(subdir) {
 module.exports = {
   uploadOriginal: makeUploader('original'),
   uploadCleaned: makeUploader('cleaned'),
-  dirs: {
-    original: path.join(__dirname, '..', '..', 'uploads', 'original'),
-    cleaned: path.join(__dirname, '..', '..', 'uploads', 'cleaned'),
-  },
+  dirs,
 };

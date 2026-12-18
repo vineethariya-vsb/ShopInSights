@@ -12,13 +12,29 @@ const safeUnlink = (p) => fs.unlink(p, () => {});
 
 // Base query: each file + company name + latest cleaned delivery (if any)
 const SELECT_FILES = `
-  SELECT f.id, f.company_id AS companyId, c.name AS companyName, f.original_name AS name,
-         f.size_bytes AS sizeBytes, f.status, f.requirements, f.uploaded_at AS uploadedAt,
-         cf.id AS cleanedId, cf.original_name AS cleanedName, cf.size_bytes AS cleanedSize,
-         cf.notes AS cleanedNotes, cf.delivered_at AS deliveredAt
+  SELECT
+    f.id,
+    f.company_id AS companyId,
+    c.name AS companyName,
+    f.original_name AS name,
+    f.size_bytes AS sizeBytes,
+    f.status,
+    f.requirements,
+    f.uploaded_at AS uploadedAt,
+    cf.id AS cleanedId,
+    cf.original_name AS cleanedName,
+    cf.size_bytes AS cleanedSize,
+    cf.notes AS cleanedNotes,
+    cf.delivered_at AS deliveredAt
   FROM files f
   JOIN companies c ON c.id = f.company_id
-  LEFT JOIN cleaned_files cf ON cf.id = (SELECT MAX(id) FROM cleaned_files WHERE file_id = f.id)`;
+  LEFT JOIN (
+    SELECT file_id, MAX(id) AS latest_id
+    FROM cleaned_files
+    GROUP BY file_id
+  ) latest_cf ON latest_cf.file_id = f.id
+  LEFT JOIN cleaned_files cf ON cf.id = latest_cf.latest_id
+`;
 
 async function loadFile(req, id) {
   const [rows] = await db.query(`${SELECT_FILES} WHERE f.id = ?`, [id]);
